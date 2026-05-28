@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>davidrubiomkt | Infraestructura de Crecimiento para Perfumería</title>
+    
+    <!-- Tailwind CSS y Fuentes de Alta Gama (Inter + JetBrains Mono para códigos del sistema) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brandNavy: '#020c25',
+                        brandOrange: '#e16e11',
+                        brandBlue: '#0052cc',
+                        brandLightGray: '#f8fafc',
+                        brandDarkGray: '#475569'
+                    },
+                    boxShadow: {
+                        'glow-orange': '0 10px 35px rgba(225, 110, 17, 0.12)',
+                        'glow-blue': '0 10px 35px rgba(0, 82, 204, 0.08)',
+                        'glass-light': '0 8px 32px 0 rgba(2, 12, 37, 0.03)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #020c25;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Rejilla técnica estilo Linear/Stripe */
+        .tech-grid {
+            background-image: radial-gradient(circle, rgba(2, 12, 37, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e16e11;
+            border-radius: 4px;
+        }
+
+        /* Glassmorphism de Alta Gama con bordes de luz */
+        .glass-card-white {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(2, 12, 37, 0.06);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card-white:hover {
+            border: 1px solid rgba(225, 110, 17, 0.15);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .glass-card-orange {
+            background: rgba(225, 110, 17, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(225, 110, 17, 0.12);
+            box-shadow: 0 4px 30px rgba(225, 110, 17, 0.02);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card-orange:hover {
+            border: 1px solid rgba(225, 110, 17, 0.3);
+            background: rgba(225, 110, 17, 0.04);
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Microanimación de pulso activo */
+        @keyframes subtle-pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        .pulse-indicator {
+            animation: subtle-pulse 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="relative tech-grid">
+
+    <!-- Red Neuronal de Partículas Interactiva (Canvas) -->
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="content-layer">
+        
+        <!-- Header / Navigation Bar -->
+        <header class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b border-brandNavy/5 z-50 transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <span class="text-brandOrange font-mono font-bold text-lg tracking-wider uppercase">davidrubiomkt</span>
+                    <span class="hidden md:inline-flex items-center gap-2 text-[10px] text-brandDarkGray border-l border-brandNavy/10 pl-3 font-mono tracking-widest uppercase">
+                        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full pulse-indicator"></span> Sistema Core Activo
+                    </span>
+                </div>
+                
+                <a href="https://wa.me/573135822472?text=Hola%20David,%20revisé%20el%20modelo%20de%20inversión%20y%20quiero%20aprobar%20la%20pauta" target="_blank" class="bg-brandNavy hover:bg-brandNavy/95 text-white font-mono text-xs px-5 py-2.5 rounded-lg transition-all duration-300 transform hover:-translate-y-0.5 shadow-sm border border-white/10 tracking-wider">
+                    INICIAR DESPLIEGUE
+                </a>
+            </div>
+        </header>
+
+        <main class="pt-24">
+            
+            <!-- Hero Section -->
+            <section class="relative min-h-[50vh] flex items-center justify-center py-16 md:py-24 px-4 sm:px-6 overflow-hidden">
+                <div class="absolute w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-brandOrange/5 rounded-full blur-[120px] top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+                <div class="max-w-5xl mx-auto text-center relative z-10">
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brandNavy/5 border border-brandNavy/10 text-[10px] font-mono text-brandNavy tracking-wider uppercase mb-8">
+                        <span class="w-1.5 h-1.5 bg-brandOrange rounded-full pulse-indicator"></span> SISTEMA DE CRECIMIENTO v1.0
+                    </span>
+                    
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-8 max-w-4xl mx-auto">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandNavy via-brandOrange to-brandOrange">
+                            Convertimos contenido en un sistema de ventas automatizado.
+                        </span>
+                    </h1>
+                    
+                    <p class="text-brandDarkGray font-mono text-xs sm:text-sm tracking-wide max-w-2xl mx-auto mb-10 uppercase">
+                        El sistema operativo de crecimiento para marcas de perfumes. Infraestructura técnica inteligente para marcas que buscan dominar su categoría.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <a href="#pipeline" class="w-full sm:w-auto bg-brandOrange hover:bg-brandOrange/95 text-white font-mono text-xs px-8 py-4 rounded-xl shadow-glow-orange transition-all duration-300 text-center transform hover:-translate-y-0.5 tracking-wider">
+                            EXPLORAR ARQUITECTURA
+                        </a>
+                        <a href="#simulator" class="w-full sm:w-auto glass-card-white hover:border-brandOrange text-brandNavy font-mono text-xs px-8 py-4 rounded-xl transition-all duration-300 text-center shadow-glass-light tracking-wider">
+                            PREDECIR ESCALAMIENTO
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pipeline Inteligente (Roadmap) -->
+            <section id="pipeline" class="py-16 md:py-24 px-4 sm:px-6 bg-brandLightGray/30 border-y border-brandNavy/5">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-flex items-center gap-2 text-[10px] font-mono text-brandOrange tracking-widest uppercase mb-3">
+                            <span class="w-1.5 h-1.5 bg-brandOrange rounded-full"></span> FLUJO DEL PROCESO
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy tracking-tight">Ecosistema Operativo de 3 Meses</h2>
+                        <p class="text-brandDarkGray max-w-xl mx-auto mt-4 text-xs sm:text-sm font-mono uppercase tracking-wide">La maduración y calibración progresiva del sistema algoritmo a algoritmo:</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                        
+                        <!-- Phase 01 -->
+                        <div class="glass-card-white rounded-3xl p-6 relative flex flex-col justify-between hover:border-brandOrange/30 shadow-glass-light transition-all duration-300">
+                            <div>
+                                <div class="flex justify-between items-center mb-6">
+                                    <span class="bg-brandOrange/10 border border-brandOrange/20 font-mono text-[9px] text-brandOrange tracking-widest uppercase px-2 py-1 rounded">
+                                        APRENDIZAJE
+                                    </span>
+                                    <span class="font-mono text-[10px] text-brandDarkGray">ID: 01</span>
+                                </div>
+                                <span class="absolute top-12 right-6 text-brandOrange/5 font-mono text-6xl font-black select-none pointer-events-none">FASE 1</span>
+                                <div class="text-brandOrange font-mono text-[10px] tracking-widest uppercase mb-2">Fase 01 • Base de Datos</div>
+                                <h3 class="text-lg font-bold text-brandNavy mb-4">FASE 01: Inteligencia de Audiencia</h3>
+                                <p class="text-xs text-brandDarkGray leading-relaxed mb-6 font-mono">
+                                    Estructuración y limpieza técnica de campañas. Inyectamos pauta estratégica para posicionar tu marca desde el primer día, eliminando la barrera de desconfianza de tener solo <strong>15 seguidores</strong> iniciales y preparando el algoritmo.
+                                </p>
+                            </div>
+                            <ul class="space-y-3 text-xs text-brandDarkGray border-t border-brandNavy/5 pt-4 font-mono">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-code text-brandOrange text-[10px]"></i> <span>Estructuración limpia de pauta</span></li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-code text-brandOrange text-[10px]"></i> <span>Co-diseño estratégico de anuncios</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 02 -->
+                        <div class="glass-card-white rounded-3xl p-6 relative flex flex-col justify-between hover:border-brandOrange/30 shadow-glass-light transition-all duration-300">
+                            <div>
+                                <div class="flex justify-between items-center mb-6">
+                                    <span class="bg-brandBlue/10 border border-brandBlue/20 font-mono text-[9px] text-brandBlue tracking-widest uppercase px-2 py-1 rounded">
+                                        OPTIMIZANDO
+                                    </span>
+                                    <span class="font-mono text-[10px] text-brandDarkGray">ID: 02</span>
+                                </div>
+                                <span class="absolute top-12 right-6 text-brandBlue/5 font-mono text-6xl font-black select-none pointer-events-none">FASE 2</span>
+                                <div class="text-brandBlue font-mono text-[10px] tracking-widest uppercase mb-2">Fase 02 • Tracción</div>
+                                <h3 class="text-lg font-bold text-brandNavy mb-4">FASE 02: Aceleración de Demanda</h3>
+                                <p class="text-xs text-brandDarkGray leading-relaxed mb-6 font-mono">
+                                    Enfocamos el presupuesto en captar clientes de alta intención comercial. Dirigimos el tráfico hacia canales de conversación eficientes por WhatsApp y comenzamos a consolidar las primeras ventas directas estables de perfumes.
+                                </p>
+                            </div>
+                            <ul class="space-y-3 text-xs text-brandDarkGray border-t border-brandNavy/5 pt-4 font-mono">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-code text-brandBlue text-[10px]"></i> <span>Tráfico de alta intención a WhatsApp</span></li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-code text-brandBlue text-[10px]"></i> <span>Modelación y conversión asistida</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 03 -->
+                        <div class="glass-card-orange rounded-3xl p-6 relative flex flex-col justify-between shadow-glow-orange transition-all duration-300">
+                            <div>
+                                <div class="flex justify-between items-center mb-6">
+                                    <span class="bg-brandOrange/20 border border-brandOrange/30 font-mono text-[9px] text-brandOrange tracking-widest uppercase px-2 py-1 rounded">
+                                        ESCALANDO
+                                    </span>
+                                    <span class="font-mono text-[10px] text-brandDarkGray">ID: 03</span>
+                                </div>
+                                <span class="absolute top-12 right-6 text-brandOrange/10 font-mono text-6xl font-black select-none pointer-events-none">FASE 3</span>
+                                <div class="text-brandOrange font-mono text-[10px] tracking-widest uppercase mb-2">Fase 03 • Expansión</div>
+                                <h3 class="text-lg font-bold text-brandNavy mb-4">FASE 03: Escalamiento Predictivo</h3>
+                                <p class="text-xs text-brandNavy leading-relaxed mb-6 font-mono">
+                                    Con un algoritmo maduro, audiencias calientes y una marca posicionada en el mercado, lanzamos el escalamiento. El sistema empieza a correr sin depender de esfuerzos manuales y se consolida la rentabilidad nacional.
+                                </p>
+                            </div>
+                            <ul class="space-y-3 text-xs text-brandNavy font-semibold border-t border-brandOrange/15 pt-4 font-mono">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-terminal text-brandOrange text-[10px]"></i> <span>Conversión a escala (ciudades foco)</span></li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-terminal text-brandOrange text-[10px]"></i> <span>Tránsito al Growth Partner System</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Growth Forecast Engine (Simulator) -->
+            <section id="simulator" class="py-16 md:py-24 px-4 sm:px-6">
+                <div class="max-w-5xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-flex items-center gap-2 text-[10px] font-mono text-brandOrange tracking-widest uppercase mb-3">
+                            <span class="w-1.5 h-1.5 bg-brandOrange rounded-full"></span> MOTOR PREDICTIVO ACTIVO
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy tracking-tight">Motor de Proyección de Crecimiento</h2>
+                        <p class="text-brandDarkGray max-w-xl mx-auto mt-4 text-xs sm:text-sm font-mono uppercase tracking-wide">Prueba la rentabilidad potencial de tu marca utilizando tus precios reales ($150.000 COP - $400.000 COP) y calcula el retorno neto restando el costo de pauta.</p>
+                    </div>
+
+                    <div class="glass-card-orange rounded-3xl p-6 sm:p-10 shadow-glow-orange grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative">
+                        <!-- Pequeño status badge de ejecución del simulador -->
+                        <div class="absolute top-4 right-4 flex items-center gap-2 font-mono text-[9px] text-brandDarkGray">
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full pulse-indicator"></span> PROYECCIÓN ESTABLE
+                        </div>
+
+                        <!-- Controles (Izquierda) -->
+                        <div class="lg:col-span-6 space-y-8">
+                            <div>
+                                <div class="flex justify-between text-xs mb-3 font-mono">
+                                    <span class="text-brandNavy uppercase tracking-wider font-semibold">Perfumes Vendidos al Mes:</span>
+                                    <span id="valVentas" class="text-brandOrange font-bold">100 unidades</span>
+                                </div>
+                                <input type="range" id="sliderVentas" min="10" max="500" value="100" class="w-full accent-brandOrange bg-brandNavy/10 border-0 rounded-lg h-1.5 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-3 font-mono">
+                                    <span class="text-brandNavy uppercase tracking-wider font-semibold">Precio de Venta Promedio:</span>
+                                    <span id="valPrecio" class="text-brandOrange font-bold">$250.000 COP</span>
+                                </div>
+                                <input type="range" id="sliderPrecio" min="150000" max="400000" step="10000" value="250000" class="w-full accent-brandOrange bg-brandNavy/10 border-0 rounded-lg h-1.5 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-3 font-mono">
+                                    <span class="text-brandNavy uppercase tracking-wider font-semibold">Inversión Mensual de Pauta (Meta):</span>
+                                    <span id="valPauta" class="text-brandOrange font-bold">$1.500.000 COP</span>
+                                </div>
+                                <input type="range" id="sliderPauta" min="500000" max="5000000" step="100000" value="1500000" class="w-full accent-brandOrange bg-brandNavy/10 border-0 rounded-lg h-1.5 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Resultados (Derecha - Dashboard Vivo) -->
+                        <div class="lg:col-span-6 glass-card-white border border-brandNavy/10 rounded-2xl p-6 text-center space-y-6 shadow-glass-light relative overflow-hidden">
+                            <div class="flex justify-between items-center border-b border-brandNavy/5 pb-4">
+                                <span class="font-mono text-[9px] text-brandDarkGray tracking-wider uppercase">TABLERO DE PROYECCIÓN</span>
+                                <span class="font-mono text-[9px] text-brandBlue bg-brandBlue/5 px-2 py-0.5 rounded border border-brandBlue/10">APRENDIZAJE ALGORÍTMICO ACTIVO</span>
+                            </div>
+
+                            <div>
+                                <span class="text-[10px] text-brandDarkGray uppercase tracking-widest block mb-2 font-mono">Facturación Total Proyectada</span>
+                                <span id="resFacturacion" class="text-2xl sm:text-3xl font-black text-brandOrange font-mono">$25.000.000 COP</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-brandNavy/5">
+                                <div class="bg-brandNavy/[0.01] p-3 rounded-xl border border-brandNavy/5">
+                                    <span class="text-[10px] text-brandDarkGray block mb-1 font-mono">ROAS Estimado</span>
+                                    <span id="resROAS" class="text-base sm:text-lg font-bold text-brandNavy font-mono">16.7x</span>
+                                </div>
+                                <div class="bg-brandNavy/[0.01] p-3 rounded-xl border border-brandNavy/5">
+                                    <span class="text-[10px] text-brandDarkGray block mb-1 font-mono">Margen Post-Pauta</span>
+                                    <span id="resRetorno" class="text-base sm:text-lg font-bold text-emerald-600 font-mono">$23.500.000 COP</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-brandNavy/5 text-[10px] text-brandDarkGray text-left leading-relaxed font-mono">
+                                <span class="text-brandOrange font-semibold uppercase"><i class="fa-solid fa-microchip mr-1"></i> AVISO DEL SISTEMA:</span> Este cálculo proyecta un escenario de conversión estable, el cual se alcanza típicamente hacia la fase 3, luego de alimentar el algoritmo con interacciones constantes.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Arquitectura de Despliegue (Pricing/Inversión) -->
+            <section id="deployment" class="py-16 md:py-24 px-4 sm:px-6 bg-brandLightGray/30 border-t border-brandNavy/5">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-flex items-center gap-2 text-[10px] font-mono text-brandOrange tracking-widest uppercase mb-3">
+                            <span class="w-1.5 h-1.5 bg-brandOrange rounded-full"></span> MAPA DE CAPAS DE DESPLIEGUE
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy tracking-tight">Arquitectura de Despliegue</h2>
+                        <p class="text-brandDarkGray max-w-xl mx-auto mt-4 text-xs sm:text-sm font-mono uppercase tracking-wide">Inversión escalonada enfocada en resultados. Despliegue inicial para la maduración del algoritmo con optimización continua.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                        
+                        <!-- Layer 1: Foundation Layer -->
+                        <div class="glass-card-white hover:border-brandOrange/40 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 shadow-glass-light">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-brandOrange font-semibold text-[10px] tracking-widest uppercase font-mono block">CAPA 01 • INICIALIZACIÓN</span>
+                                    <span class="w-1.5 h-1.5 bg-brandOrange rounded-full pulse-indicator"></span>
+                                </div>
+                                <h3 class="text-xl font-bold text-brandNavy mb-1">Capa Fundacional</h3>
+                                <p class="text-[10px] text-brandDarkGray mb-6 font-mono uppercase">Lanzamiento inicial y acondicionamiento algorítmico.</p>
+                                
+                                <div class="mb-6 bg-brandNavy/[0.01] p-4 rounded-2xl border border-brandNavy/5">
+                                    <span class="text-3xl font-black font-mono text-brandNavy">$550.000</span>
+                                    <span class="text-xs text-brandDarkGray font-mono"> COP</span>
+                                    <p class="text-[10px] text-brandOrange mt-1 font-semibold font-mono uppercase">Configuración de Sistemas y Posicionamiento</p>
+                                </div>
+
+                                <ul class="space-y-3 text-xs text-brandDarkGray font-mono">
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-code-branch text-brandOrange text-[10px] mt-1"></i> <span>Estructuración técnica de la suite de anuncios</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-code-branch text-brandOrange text-[10px] mt-1"></i> <span>Configuración de audiencias de alta intención</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-code-branch text-brandOrange text-[10px] mt-1"></i> <span>Lanzamiento de campaña de posicionamiento</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-code-branch text-brandOrange text-[10px] mt-1"></i> <span>Reportes e informes de rendimiento constantes</span></li>
+                                </ul>
+                            </div>
+                            <div class="mt-8">
+                                <a href="https://wa.me/573135822472?text=Hola%20David,%20apruebo%20la%20Capa%20Fundacional%20de%20550k" target="_blank" class="block w-full py-3 text-center rounded-xl bg-brandNavy text-white hover:bg-brandNavy/90 font-mono text-xs transition-all duration-300 tracking-wider shadow-sm">INICIAR DESPLIEGUE</a>
+                            </div>
+                        </div>
+
+                        <!-- Layer 2: Optimization Engine -->
+                        <div class="glass-card-orange rounded-3xl p-6 flex flex-col justify-between shadow-glow-orange relative border-brandOrange/30">
+                            <div class="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-brandOrange text-white font-mono text-[9px] tracking-widest uppercase px-4 py-1.5 rounded-full shadow-glow-orange flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 bg-white rounded-full pulse-indicator"></span> PROCESO ACTIVO
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-brandOrange font-semibold text-[10px] tracking-widest uppercase font-mono block">CAPA 02 • ACELERACIÓN</span>
+                                    <span class="font-mono text-[8px] text-brandOrange bg-brandOrange/10 px-2 py-0.5 rounded">OPTIMIZACIÓN ACTIVA</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-brandNavy mb-1">Motor de Optimización</h3>
+                                <p class="text-[10px] text-brandDarkGray mb-6 font-mono uppercase">Tracción y refinación constante del embudo de demanda.</p>
+                                
+                                <div class="mb-6 bg-brandOrange/[0.02] p-4 rounded-2xl border border-brandOrange/10">
+                                    <span class="text-3xl font-black font-mono text-brandNavy">$450.000</span>
+                                    <span class="text-xs text-brandDarkGray font-mono font-bold"> COP / por mes</span>
+                                    <p class="text-[9px] text-brandOrange mt-1 font-semibold font-mono uppercase">Ejecución continua (Mes 2: $450k | Mes 3: $450k)</p>
+                                </div>
+
+                                <ul class="space-y-3 text-xs text-brandNavy font-semibold font-mono">
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-microchip text-brandOrange text-[10px] mt-1"></i> <span><strong>Mes 2:</strong> Interacción y Ventas ($450.000)</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-microchip text-brandOrange text-[10px] mt-1"></i> <span><strong>Mes 3:</strong> Escalamiento a nivel nacional ($450.000)</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-microchip text-brandOrange text-[10px] mt-1"></i> <span>Monitoreo constante y distribución diaria del presupuesto</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-microchip text-brandOrange text-[10px] mt-1"></i> <span>Colaboración en estrategia orgánica (solo si es necesario, de lo contrario no)</span></li>
+                                </ul>
+                            </div>
+                            <div class="mt-8">
+                                <a href="https://wa.me/573135822472?text=Hola%20David,%20apruebo%20el%20plan%20de%20Motor%20de%20Optimizacion%20de%20450k%20por%20cada%20mes" target="_blank" class="block w-full py-3 text-center rounded-xl bg-brandOrange text-white font-mono text-xs hover:bg-brandOrange/95 shadow-glow-orange transition-all duration-300 tracking-wider">EJECUTAR OPTIMIZACIÓN</a>
+                            </div>
+                        </div>
+
+                        <!-- Layer 3: Scale Infrastructure -->
+                        <div class="glass-card-white hover:border-brandOrange/40 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 shadow-glass-light">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-brandOrange font-semibold text-[10px] tracking-widest uppercase font-mono block">CAPA 03 • ALINEACIÓN</span>
+                                    <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+                                </div>
+                                <h3 class="text-xl font-bold text-brandNavy mb-1">Infraestructura de Escalamiento</h3>
+                                <p class="text-[10px] text-brandDarkGray mb-6 font-mono uppercase">Modelo de escalabilidad alineado con el rendimiento.</p>
+                                
+                                <div class="mb-6 bg-brandNavy/[0.01] p-4 rounded-2xl border border-brandNavy/5">
+                                    <span class="text-2xl font-black font-mono text-brandNavy">VARIABLE</span>
+                                    <p class="text-[10px] text-brandOrange mt-1 font-semibold font-mono uppercase">Modelo Basado en Rendimiento</p>
+                                </div>
+
+                                <ul class="space-y-3 text-xs text-brandDarkGray font-mono">
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-nodes text-brandOrange text-[10px] mt-1"></i> <span>Alineación total enfocada a facturar masivamente</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-nodes text-brandOrange text-[10px] mt-1"></i> <span>Socio de crecimiento estratégico a rendimiento</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-nodes text-brandOrange text-[10px] mt-1"></i> <span>Acuerdo de escalabilidad según volumen de venta</span></li>
+                                </ul>
+                            </div>
+                            <div class="mt-8">
+                                <a href="https://wa.me/573135822472?text=Hola%20David,%20me%20interesa%20proyectar%20el%20modelo%20Infraestructura%20de%20Escalamiento%20desde%20el%20mes%204" target="_blank" class="block w-full py-3 text-center rounded-xl bg-brandNavy text-white hover:bg-brandNavy/90 font-mono text-xs transition-all duration-300 tracking-wider shadow-sm">SOLICITAR ALIANZA</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Módulos de Aceleración (Bonos) -->
+            <section class="py-16 md:py-24 px-4 sm:px-6 border-t border-brandNavy/5">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-flex items-center gap-2 text-[10px] font-mono text-brandOrange tracking-widest uppercase mb-3">
+                            <span class="w-1.5 h-1.5 bg-brandOrange rounded-full"></span> MÓDULOS DE ACELERACIÓN
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy tracking-tight">Módulos de Aceleración Incluidos</h2>
+                        <p class="text-brandDarkGray max-w-xl mx-auto mt-4 text-xs sm:text-sm font-mono uppercase tracking-wide">Para asegurar la estabilidad de la conversión y evitar las fugas del sistema:</p>
+                    </div>
+
+                    <div class="max-w-3xl mx-auto">
+                        <!-- Bono 1 -->
+                        <div class="glass-card-white border border-emerald-500/20 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-glass-light group">
+                            <div class="absolute -top-3 -right-3 bg-emerald-500 text-white text-[8px] font-mono font-bold tracking-widest uppercase px-4 py-1.5 rotate-45 transform origin-top-right shadow-md flex items-center gap-1">
+                                <i class="fa-solid fa-circle-check"></i> INCLUIDO
+                            </div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <span class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-brandNavy font-mono">Página de Aterrizaje: Fragancias Estrella</h3>
+                                    <p class="text-[10px] text-emerald-600 font-mono uppercase">Infraestructura optimizada de conversión rápida</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-brandDarkGray leading-relaxed mb-4 font-mono">
+                                Diseñaré una página de aterrizaje rápida con un enfoque de alta gama centrada exclusivamente en tus fragancias estrella. Incluye botones hacia WhatsApp con mensajes de precompra personalizados para cada perfume, evitando las fugas del sistema web actual.
+                            </p>
+                            <p class="text-[10px] text-brandOrange font-semibold font-mono uppercase">
+                                <span class="text-brandNavy">NOTA:</span> Se incluye como cortesía operativa durante la campaña inicial. El almacenamiento y hosting posterior tendrá un costo adicional de mercado si se decide conservar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Llamado de Despegue (System Deployment Call) -->
+            <section class="py-16 md:py-24 px-4 sm:px-6 bg-brandLightGray/80 border-t border-brandNavy/5 relative overflow-hidden text-center">
+                <div class="absolute w-[300px] h-[300px] bg-brandOrange/5 rounded-full blur-[100px] bottom-10 right-10 pointer-events-none"></div>
+                <div class="max-w-3xl mx-auto relative z-10">
+                    <div class="inline-flex items-center gap-2 text-[10px] font-mono text-brandOrange tracking-widest uppercase mb-3">
+                        <span class="w-1.5 h-1.5 bg-brandOrange rounded-full"></span> ACTIVADOR DE DESPLIEGUE
+                    </div>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-brandNavy mb-6 tracking-tight">¿Construimos un sistema de alto nivel o nos quedamos como tienda de barrio?</p>
+                    <p class="text-brandDarkGray max-w-xl mx-auto mb-10 leading-relaxed text-xs sm:text-sm font-mono uppercase">
+                        Toma la decisión inteligente para tu marca de perfumería. Si estás listo para inyectar el código de optimización real a tu cuenta y potenciar tu estrategia con campañas robustas de Meta Ads, hablemos ahora.
+                    </p>
+
+                    <a href="https://wa.me/573135822472?text=Hola%20David,%20revisé%20la%20arquitectura%20y%20quiero%20aprobar%20la%20estrategia%20para%20despegar" target="_blank" class="inline-flex items-center gap-3 bg-brandOrange hover:bg-brandOrange/95 text-white font-mono text-sm px-8 py-5 rounded-2xl shadow-glow-orange transition-all duration-300 transform hover:-translate-y-0.5 tracking-wider">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> INICIAR DESPLIEGUE
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-brandNavy/5 py-12 px-4 sm:px-6 bg-white">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex flex-col gap-2 items-center md:items-start">
+                    <span class="text-brandOrange font-mono font-bold text-lg tracking-wider uppercase">davidrubiomkt</span>
+                    <span class="text-[10px] text-brandDarkGray font-mono uppercase tracking-widest">Sistemas de Adquisición y Socio de Crecimiento</span>
+                </div>
+                
+                <div class="flex gap-6 text-brandDarkGray text-xl">
+                    <a href="https://instagram.com/davidrubiomkt" target="_blank" class="hover:text-brandOrange transition-colors duration-300"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/573135822472?text=Hola%20David,%20vi%20tu%20propuesta" target="_blank" class="hover:text-brandOrange transition-colors duration-300"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts: Canvas Particles & ROI Calculator -->
+    <script>
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray = [];
+
+        // Ajustar tamaño del Canvas con soporte responsivo dinámico
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        // Clase Partícula (Naranja de marca y Azul tecnológico sobre fondo claro)
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+
+            // Dibujar partícula
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            // Actualizar movimiento
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        // Inicializar Partículas en fondo blanco (Naranjas y Azules)
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.width * canvas.height) / 10000;
+            if (numberOfParticles > 90) numberOfParticles = 90;
+
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((canvas.width - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((canvas.height - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 0.3) - 0.15;
+                let directionY = (Math.random() * 0.3) - 0.15;
+                
+                // Color alternado entre naranja de marca y azul de contraste
+                let color = Math.random() > 0.5 
+                    ? 'rgba(225, 110, 17, ' + (Math.random() * 0.15 + 0.1) + ')' 
+                    : 'rgba(0, 82, 204, ' + (Math.random() * 0.15 + 0.1) + ')';
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        // Bucle de Animación
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connectParticles();
+        }
+
+        // Conectar Partículas cercanas (Creación de red de inteligencia de datos)
+        function connectParticles() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (canvas.width / 8) * (canvas.height / 8)) {
+                        opacityValue = 1 - (distance / 25000);
+                        // Líneas de conexión muy finas representando flujos de red
+                        ctx.strokeStyle = 'rgba(2, 12, 37,' + opacityValue * 0.04 + ')';
+                        ctx.lineWidth = 0.6;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // --- PREDICTIVE ROI ENGINE SCRIPT ---
+        const sliderVentas = document.getElementById('sliderVentas');
+        const sliderPrecio = document.getElementById('sliderPrecio');
+        const sliderPauta = document.getElementById('sliderPauta');
+
+        const valVentas = document.getElementById('valVentas');
+        const valPrecio = document.getElementById('valPrecio');
+        const valPauta = document.getElementById('valPauta');
+
+        const resFacturacion = document.getElementById('resFacturacion');
+        const resROAS = document.getElementById('resROAS');
+        const resRetorno = document.getElementById('resRetorno');
+
+        const formatCOP = (val) => {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                minimumFractionDigits: 0
+            }).format(val);
+        };
+
+        const calcularROI = () => {
+            const ventas = parseInt(sliderVentas.value);
+            const precio = parseInt(sliderPrecio.value);
+            const pauta = parseInt(sliderPauta.value);
+
+            const ingresos = ventas * precio;
+            const roas = (ingresos / pauta).toFixed(1);
+            const retornoNeto = ingresos - pauta;
+
+            valVentas.innerText = `${ventas} unidades`;
+            valPrecio.innerText = formatCOP(precio);
+            valPauta.innerText = formatCOP(pauta);
+
+            resFacturacion.innerText = formatCOP(ingresos);
+            resROAS.innerText = `${roas}x`;
+            resRetorno.innerText = formatCOP(retornoNeto);
+
+            if (retornoNeto <= 0) {
+                resRetorno.className = 'text-lg sm:text-xl font-bold text-red-500 font-mono';
+            } else {
+                resRetorno.className = 'text-lg sm:text-xl font-bold text-emerald-600 font-mono';
+            }
+        };
+
+        // Eventos
+        sliderVentas.addEventListener('input', calcularROI);
+        sliderPrecio.addEventListener('input', calcularROI);
+        sliderPauta.addEventListener('input', calcularROI);
+
+        window.onload = function() {
+            calcularROI();
+            resizeCanvas();
+            animateParticles();
+        };
+
+        window.addEventListener('resize', resizeCanvas);
+    </script>
+</body>
+</html>
