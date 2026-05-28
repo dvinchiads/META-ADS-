@@ -116,12 +116,11 @@
 </head>
 <body class="relative tech-grid">
 
-    <!-- Red Neuronal de Partículas Interactiva (Canvas) -->
     <canvas id="particleCanvas"></canvas>
 
     <div class="content-layer">
         
-        <!-- Header / Navigation Bar -->
+        <!-- Header / Barra de Navegación -->
         <header class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b border-brandNavy/5 z-50 transition-all duration-300">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
                 <div class="flex items-center gap-3">
@@ -139,23 +138,22 @@
 
         <main class="pt-24">
             
-            <!-- Hero Section -->
             <section class="relative min-h-[50vh] flex items-center justify-center py-16 md:py-24 px-4 sm:px-6 overflow-hidden">
                 <div class="absolute w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-brandOrange/5 rounded-full blur-[120px] top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
 
                 <div class="max-w-5xl mx-auto text-center relative z-10">
                     <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brandNavy/5 border border-brandNavy/10 text-[10px] font-mono text-brandNavy tracking-wider uppercase mb-8">
-                        <span class="w-1.5 h-1.5 bg-brandOrange rounded-full pulse-indicator"></span> SISTEMA DE CRECIMIENTO v1.0
+                        <span class="w-1.5 h-1.5 bg-brandOrange rounded-full pulse-indicator"></span> Estrategia Meta Ads
                     </span>
                     
                     <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-8 max-w-4xl mx-auto">
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandNavy via-brandOrange to-brandOrange">
-                            Convertimos contenido en un sistema de ventas automatizado.
+                            Atrae clientes listos para comprar y escala tus ventas sin arriesgar tu presupuesto en anuncios ineficientes.
                         </span>
                     </h1>
                     
                     <p class="text-brandDarkGray font-mono text-xs sm:text-sm tracking-wide max-w-2xl mx-auto mb-10 uppercase">
-                        El sistema operativo de crecimiento para marcas de perfumes. Infraestructura técnica inteligente para marcas que buscan dominar su categoría.
+                        Estrategias de pauta para negocios que piensan en grande
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -169,8 +167,32 @@
                 </div>
             </section>
 
-            <!-- Pipeline Inteligente (Roadmap) -->
-            <section id="pipeline" class="py-16 md:py-24 px-4 sm:px-6 bg-brandLightGray/30 border-y border-brandNavy/5">
+            <section class="py-12 px-4 sm:px-6 border-y border-brandNavy/5 bg-brandLightGray/20 relative">
+                <div class="max-w-4xl mx-auto glass-card-white rounded-3xl p-6 sm:p-8 shadow-glass-light flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+                    <div class="absolute w-[150px] h-[150px] bg-brandOrange/5 rounded-full blur-[40px] -top-10 -left-10 pointer-events-none"></div>
+                    
+                    <!-- Imagen de Perfil -->
+                    <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shadow-glow-orange border-2 border-brandOrange/20 shrink-0 relative z-10">
+                        <img src="https://i.postimg.cc/7hRMNVzQ/IMG-0877.avif" alt="David Rubio" class="w-full h-full object-cover object-center" onerror="this.onerror=null; this.src='https://placehold.co/200x200/020c25/ffffff?text=David+Rubio'">
+                    </div>
+                    
+                    <!-- Texto de Perfil Enfocado en Publicidad Digital -->
+                    <div class="space-y-4 text-left relative z-10">
+                        <span class="text-[9px] font-mono text-brandOrange tracking-widest uppercase bg-brandOrange/10 px-2.5 py-1 rounded">Estratega Operativo</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-brandNavy font-sans">David Rubio</h2>
+                        
+                        <p class="text-xs sm:text-sm text-brandDarkGray leading-relaxed font-mono">
+                            Especialista en <strong>publicidad online</strong> enfocada en hacer crecer marcas a través de campañas estratégicas que atraen clientes, generan ventas y multiplican resultados. Ayudo a los negocios a dejar de publicar "por publicar" y empezar a usar anuncios estructurados que convierten la atención en ingresos reales.
+                        </p>
+                        
+                        <p class="text-xs sm:text-sm text-brandDarkGray leading-relaxed font-mono">
+                            No vendo herramientas simples. Diseño e implemento sistemas inteligentes que combinan la <strong>automatización de inteligencia artificial aplicada</strong> con el criterio y la psicología del comportamiento humano, optimizando los flujos de adquisición para que los agentes de venta cierren más tratos sin duplicar su carga de trabajo diaria.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pipeline" class="py-16 md:py-24 px-4 sm:px-6 bg-brandLightGray/30 border-b border-brandNavy/5">
                 <div class="max-w-6xl mx-auto">
                     <div class="text-center mb-16">
                         <div class="inline-flex items-center gap-2 text-[10px] font-mono text-brandOrange tracking-widest uppercase mb-3">
@@ -251,7 +273,6 @@
                 </div>
             </section>
 
-            <!-- AI Growth Forecast Engine (Simulator) -->
             <section id="simulator" class="py-16 md:py-24 px-4 sm:px-6">
                 <div class="max-w-5xl mx-auto">
                     <div class="text-center mb-16">
@@ -263,7 +284,6 @@
                     </div>
 
                     <div class="glass-card-orange rounded-3xl p-6 sm:p-10 shadow-glow-orange grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative">
-                        <!-- Pequeño status badge de ejecución del simulador -->
                         <div class="absolute top-4 right-4 flex items-center gap-2 font-mono text-[9px] text-brandDarkGray">
                             <span class="w-2 h-2 bg-emerald-500 rounded-full pulse-indicator"></span> PROYECCIÓN ESTABLE
                         </div>
@@ -326,7 +346,6 @@
                 </div>
             </section>
 
-            <!-- Arquitectura de Despliegue (Pricing/Inversión) -->
             <section id="deployment" class="py-16 md:py-24 px-4 sm:px-6 bg-brandLightGray/30 border-t border-brandNavy/5">
                 <div class="max-w-6xl mx-auto">
                     <div class="text-center mb-16">
@@ -346,7 +365,7 @@
                                     <span class="text-brandOrange font-semibold text-[10px] tracking-widest uppercase font-mono block">CAPA 01 • INICIALIZACIÓN</span>
                                     <span class="w-1.5 h-1.5 bg-brandOrange rounded-full pulse-indicator"></span>
                                 </div>
-                                <h3 class="text-xl font-bold text-brandNavy mb-1">Capa Fundacional</h3>
+                                <h3 class="text-xl font-bold text-brandNavy mb-1">Capa Fundacional (Mes 1)</h3>
                                 <p class="text-[10px] text-brandDarkGray mb-6 font-mono uppercase">Lanzamiento inicial y acondicionamiento algorítmico.</p>
                                 
                                 <div class="mb-6 bg-brandNavy/[0.01] p-4 rounded-2xl border border-brandNavy/5">
@@ -358,7 +377,7 @@
                                 <ul class="space-y-3 text-xs text-brandDarkGray font-mono">
                                     <li class="flex items-start gap-2"><i class="fa-solid fa-code-branch text-brandOrange text-[10px] mt-1"></i> <span>Estructuración técnica de la suite de anuncios</span></li>
                                     <li class="flex items-start gap-2"><i class="fa-solid fa-code-branch text-brandOrange text-[10px] mt-1"></i> <span>Configuración de audiencias de alta intención</span></li>
-                                    <li class="flex items-start gap-2"><i class="fa-solid fa-code-branch text-brandOrange text-[10px] mt-1"></i> <span>Lanzamiento de campaña de posicionamiento</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-code-branch text-brandOrange text-[10px] mt-1"></i> <span>Lanzamiento de campaña de posicionamiento de marca</span></li>
                                     <li class="flex items-start gap-2"><i class="fa-solid fa-code-branch text-brandOrange text-[10px] mt-1"></i> <span>Reportes e informes de rendimiento constantes</span></li>
                                 </ul>
                             </div>
@@ -427,7 +446,6 @@
                 </div>
             </section>
 
-            <!-- Módulos de Aceleración (Bonos) -->
             <section class="py-16 md:py-24 px-4 sm:px-6 border-t border-brandNavy/5">
                 <div class="max-w-6xl mx-auto">
                     <div class="text-center mb-16">
@@ -464,7 +482,6 @@
                 </div>
             </section>
 
-            <!-- Llamado de Despegue (System Deployment Call) -->
             <section class="py-16 md:py-24 px-4 sm:px-6 bg-brandLightGray/80 border-t border-brandNavy/5 relative overflow-hidden text-center">
                 <div class="absolute w-[300px] h-[300px] bg-brandOrange/5 rounded-full blur-[100px] bottom-10 right-10 pointer-events-none"></div>
                 <div class="max-w-3xl mx-auto relative z-10">
